@@ -1,0 +1,182 @@
+// All site content lives here. Text comes from acepro.in (read 30 Dec 2026), with typos fixed.
+const UP = 'https://www.acepro.in/wp-content/uploads/';
+
+export const site = {
+  origin: 'https://www.acepro.in',
+  legal: 'Acepro Advisors Private Limited',
+  reg: 'INP000004854',
+  email: 'support@acepro.in',
+  investorEmail: 'investor@acepro.in',
+  login: 'https://www.orbisonline.in/',
+  // Set this to a form handler URL (Formspree, a PHP script, etc.) to receive enquiries directly.
+  // While it is empty, the contact form opens the visitor's email app with the message filled in.
+  formEndpoint: '',
+};
+
+export const img = {
+  logo: UP + '2022/11/Acepro-LogoB-1.jpg',
+  odr: UP + '2023/09/smart-odr.png',
+  award: UP + '2022/12/Crisil-Awards_ACE-Pro-scaled.jpg',
+  awardFrame: UP + '2024/02/Award.png',
+  qrLarge: UP + '2025/11/ACEPRO-LARGECAP-QR.png',
+  qrGalaxy: UP + '2025/11/ACEPRO-GALAXY-QR.png',
+};
+
+export const offices = [
+  { city: 'Mumbai', note: 'Registered office', lines: ['401, 4th Floor, Manek Plaza', '167, Vidya Nagari Marg, Kalina', 'Santacruz (East), Mumbai 400098'], tel: '+91 22 2652 8671 / 72', href: 'tel:+912226528671', fax: '022 2652 8673' },
+  { city: 'New Delhi', note: 'Office', lines: ['411, Pratap Bhawan', '5, Bahadurshah Zafar Marg', 'New Delhi 110002'], tel: '+91 11 2373 9426 / 27', href: 'tel:+911123739426', fax: '011 2373 9424' },
+];
+
+// min / max: stated investment horizon in years. max null = "more than".
+const PMS = 'Portfolio Management Services', FOF = 'Fund of Funds';
+export const strategies = [
+  { id: 'large-cap', kind: PMS, page: 'portfolio-management-services', name: 'Large Cap', min: 3, max: 4, horizon: '3 to 4 years',
+    benchmark: 'Nifty 50 TRI', holds: 'Up to 50 stocks, mainly large cap', risk: 'Low to moderate',
+    objective: 'To generate capital appreciation over a period of time by investing in listed equities.',
+    approach: ['The portfolio mainly invests in large cap companies, with some possible exposure to mid and small caps. Companies should either have good historical financials or show an expectation of improvement in future.', 'The strategy is designed for investors with a longer horizon who want to invest in listed equity shares and securities.'],
+    composition: ['Typically up to 50 stocks, mainly across larger market caps and from all sectors.', 'Many of these companies are traditionally called blue chips: they have a long track record of performance, most of it good across the years. Some may have been affected at times by cyclical slowdowns.'],
+    rules: [['Stock exposure limit', '20%'], ['Sector exposure limit', 'None']],
+    suits: 'Investors with a horizon of 3 to 4 years seeking steady, moderate market returns with a low to moderate risk appetite.',
+    pdf: [UP + '2024/02/Acepro-Largecap-September-2023.pdf', 'Large Cap presentation, September 2023'] },
+  { id: 'galaxy', kind: PMS, page: 'portfolio-management-services', name: 'Galaxy', min: 4, max: 5, horizon: '4 to 5 years',
+    benchmark: 'Nifty 50 TRI', holds: 'Around 20 stocks across market caps', risk: 'Moderate to high',
+    objective: 'To generate capital appreciation over a period of time by investing in listed equities.',
+    approach: ['The portfolio typically invests in companies from across the sectors. Companies should either have good historical financials or show an expectation of improvement in future.', 'The strategy is designed for investors with a longer horizon who want to invest in listed equity shares and securities.'],
+    composition: ['Typically around 20 stocks across market caps. The number can be higher or lower depending on investment opportunities and market conditions.', 'The portfolio is sector agnostic. Sectors are selected on growth expectation and valuation, and exposure rotates as fundamentals and valuations change.'],
+    limits: [['Large cap', 50], ['Mid cap', 50], ['Small cap', 60]], limitsTitle: 'Indicative market cap composition',
+    suits: 'Investors with a horizon of 4 to 5 years seeking steady, moderate market returns with a moderate to high risk appetite.',
+    pdf: [UP + '2024/02/Acepro-Galaxy-PMS-Strategy-June-2023.pdf', 'Galaxy presentation, June 2023'] },
+  { id: 'midcap-small-cap', kind: PMS, page: 'portfolio-management-services', name: 'Midcap & Small Cap', min: 3, max: null, horizon: 'More than 3 years',
+    benchmark: 'CNX Midcap Index, NIFTY Midcap 100, NIFTY Smallcap 100', holds: 'Mid and small cap stocks, any sector', risk: 'High growth approach',
+    objective: 'To predominantly invest in mid cap and small cap equity stocks.',
+    approach: ['The portfolio typically invests in mid and small cap stocks at reasonable valuations, based on our analysis of fair value.', 'The strategy is designed for investors who actively seek a high growth approach and stocks with high growth characteristics.'],
+    composition: ['The portfolio is sector agnostic. Sectors are selected on growth expectation and valuation, and exposure rotates as fundamentals and valuations change.'],
+    rules: [['Stock exposure limit', '20%'], ['Sector exposure limit', '40%']],
+    suits: 'Investors who want long term wealth creation, with a horizon of more than 3 years.' },
+  { id: 'emerging-businesses', kind: PMS, page: 'portfolio-management-services', name: 'Emerging Businesses', min: 4, max: 5, horizon: '4 to 5 years',
+    benchmark: 'S&P BSE SmallCap Index', holds: 'Up to 15 stocks, including SME Exchange and IPOs', risk: 'Moderate to high',
+    objective: 'To generate capital appreciation across market cycles by investing in a concentrated set of emerging business stocks.',
+    approach: ['The portfolio typically invests in emerging businesses listed on the SME Exchange as well as the main board, including IPOs, at reasonable valuations based on our analysis of fair value.', 'The strategy is designed for investors who actively seek a high growth approach through a concentrated set of stocks.'],
+    composition: ['Typically up to 15 stocks with appropriate diversification.', '0 to 100% of the portfolio may be invested in emerging small businesses listed on the SME Exchange and / or main board, including IPOs.'],
+    rules: [['Stock exposure limit', '25%']],
+    suits: 'Investors with a horizon of 4 to 5 years seeking steady, moderate market returns with a moderate to high risk appetite.' },
+  { id: 'wealth-builder', kind: PMS, page: 'portfolio-management-services', name: 'Wealth Builder', min: 4, max: 5, horizon: '4 to 5 years',
+    benchmark: 'NIFTY 500 Index', holds: '6 to 10 stocks from the NIFTY 500', risk: 'Moderate to high',
+    objective: 'To generate capital appreciation across market cycles by investing in growing, fundamentally strong and reliable businesses.',
+    approach: ['The strategy invests in a universe of non-cyclical companies that:'],
+    points: ['are likely to grow at 1.5x to 3x volume growth consistently across all cycles', 'are debt free or have very low debt', 'have low drawdowns and faster recovery'],
+    composition: ['Typically 6 to 10 stocks with appropriate sector diversification.', '0 to 100% of the portfolio may be invested in NIFTY 500 Index stocks.'],
+    rules: [['Stock exposure limit', 'None'], ['Sector exposure limit', 'None']],
+    suits: 'Investors with a horizon of 4 to 5 years seeking steady, moderate market returns with a moderate to high risk appetite.' },
+  { id: 'c3b', kind: PMS, page: 'portfolio-management-services', name: 'C3B Consumption', min: 4, max: 5, horizon: '4 to 5 years',
+    benchmark: 'BSE FMCG, BSE CD, Nifty FMCG and Nifty Consumption Index', holds: 'Up to 20 stocks on the consumption theme', risk: 'Moderate to high',
+    objective: 'To generate capital appreciation over a period of time by investing in listed equities.',
+    approach: ['The portfolio invests in companies from consumption themes. Companies should either have good historical financials or show an expectation of improvement in future.', 'The strategy is designed for investors with a longer horizon who want to invest in listed equity shares and securities.'],
+    composition: ['Typically up to 20 stocks across market caps, all from the consumption theme.', 'That can include consumer goods, durables, household items, food, personal products, white goods, electrical and electronic appliances, pipes, furniture, fittings and kitchen appliances. These are examples, not a complete list. The portfolio manager may include any other stock whose business caters to consumption.'],
+    rules: [['Stock exposure limit', '10%'], ['Sector exposure limit', 'None']],
+    suits: 'Investors with a horizon of 4 to 5 years seeking steady, moderate market returns with a moderate to high risk appetite.' },
+
+  { id: 'fof-core-equity', kind: FOF, group: 'Equity', page: 'fund-of-funds', name: 'Core Equity', min: 3, max: null, horizon: 'More than 3 years',
+    benchmark: 'Nifty 50 TRI', holds: 'Equity mutual funds, large cap led', risk: 'Lower volatility than pure equity',
+    objective: 'To generate returns by predominantly investing in one or more mutual fund schemes, with lower volatility relative to pure equity allocation.',
+    approach: ['The strategy invests in units of equity oriented mutual fund schemes. The fund manager decides the weight of each scheme based on their outlook.'],
+    limits: [['Large cap funds', 100], ['Mid cap funds', 50], ['Small cap funds', 50]],
+    suits: 'Investors who want long term wealth creation, with a horizon of more than 3 years.' },
+  { id: 'fof-dynamic-equity', kind: FOF, group: 'Equity', page: 'fund-of-funds', name: 'Dynamic Equity', min: 3, max: null, horizon: 'More than 3 years',
+    benchmark: 'S&P BSE 500', holds: 'Equity mutual funds, mid cap led', risk: 'Medium to long term equity',
+    objective: 'To generate stable and good returns over the medium to long term by investing in high quality equity oriented mutual fund schemes.',
+    approach: ['The strategy invests in units of equity oriented mutual fund schemes. The fund manager decides the weight of each scheme based on their outlook.'],
+    limits: [['Large cap funds', 50], ['Mid cap funds', 100], ['Small cap funds', 25]],
+    suits: 'Investors who want long term wealth creation, with a horizon of more than 3 years.' },
+  { id: 'fof-high-growth-equity', kind: FOF, group: 'Equity', page: 'fund-of-funds', name: 'High Growth Equity', min: 3, max: null, horizon: 'More than 3 years',
+    benchmark: 'S&P BSE 500', holds: 'Equity mutual funds, small and micro cap led', risk: 'High growth approach',
+    objective: 'To achieve long term capital appreciation by investing in diversified equity and equity related mutual funds across market capitalisations.',
+    approach: ['A blend of growth and value investing. It focuses on capturing opportunities across sectors and market cycles while maintaining risk control and liquidity.'],
+    limits: [['Mid cap funds', 50], ['Small and micro cap funds', 100]],
+    suits: 'Investors who want long term wealth creation, with a horizon of more than 3 years.' },
+  { id: 'fof-short-term-debt', kind: FOF, group: 'Debt', page: 'fund-of-funds', name: 'Short Term Debt', min: 0.5, max: null, horizon: 'Up to 6 months',
+    benchmark: 'CRISIL Composite Bond Fund Index', holds: 'Overnight and liquid schemes', risk: 'Moderate, high liquidity',
+    objective: 'To generate optimal returns with moderate risk and high liquidity by predominantly investing in liquid mutual funds, short term debt funds, money market mutual funds and other debt oriented funds. The strategy is designed for short term capital preservation and liquidity.',
+    approach: ['The strategy seeks to invest in debt instruments including government securities, corporate debt, other debt instruments, term deposits and money market instruments, with portfolio duration between 3 and 6 months.'],
+    limits: [['Overnight schemes', 100], ['Liquid schemes', 100]],
+    suits: 'Investors with a short term view and a horizon of not more than 6 months.' },
+  { id: 'fof-medium-term-debt', kind: FOF, group: 'Debt', page: 'fund-of-funds', name: 'Medium Term Debt', min: 1, max: 3, horizon: '1 to 3 years',
+    benchmark: 'CRISIL Composite Bond Fund Index', holds: 'Short to medium duration debt funds', risk: 'Relatively low volatility',
+    objective: 'To generate regular income and stable returns over the medium term by investing in high quality debt mutual funds, dynamic bond funds and money market instruments. The strategy aims to balance capital preservation with reasonable accrual income.',
+    approach: ['The strategy allocates across short to medium duration debt mutual funds and seeks to maintain an average portfolio duration of 1 to 3 years.'],
+    limits: [['Liquid schemes', 50], ['Short term / low duration schemes', 100]],
+    suits: 'Investors with a horizon of 1 to 3 years seeking stable income and moderate capital appreciation, with relatively low volatility compared to equities.' },
+  { id: 'fof-long-term-debt', kind: FOF, group: 'Debt', page: 'fund-of-funds', name: 'Long Term Debt', min: 3, max: null, horizon: 'More than 3 years',
+    benchmark: 'CRISIL Composite Bond Fund Index', holds: 'Long duration debt and gilt funds', risk: 'Low to moderate',
+    objective: 'To generate steady income and long term capital preservation by investing in high quality long duration debt mutual funds and corporate bond funds. The strategy is designed for investors looking to benefit from accrual income and potential capital appreciation over longer interest rate cycles.',
+    approach: ['The strategy allocates across long duration debt mutual funds and gilt funds. The portfolio will typically maintain an average duration of more than 3 years.'],
+    limits: [['Long term debt / gilt schemes', 100], ['Short duration schemes', 50], ['Liquid schemes', 50]],
+    suits: 'Investors with a horizon of more than 3 years and a low to moderate risk appetite, seeking steady income with potential for capital appreciation from long term debt instruments.' },
+];
+
+export const people = [
+  { id: 'deepak-sharma', name: 'Deepak Sharma', role: 'Founder and Group Managing Director, Sarthi Group', quals: 'B.Com (H), CWA', photo: UP + '2022/11/deepak-sir.jpg',
+    bio: ['Deepak Sharma is the Founder and Group Managing Director of Sarthi Group. He has worked with and headed businesses for organisations including IL&FS and the Tatas, and has been awarded for his professional services on national platforms including CNBC, BSE and Rotary.',
+      'He has almost 30 years of experience in financial services, with a deep understanding of capital markets, corporate finance, investment banking, private equity raising, business modelling and investment management. In his last assignment he was COO of IL&FS Investsmart Limited, where he was also Principal Officer for Portfolio Management Services.',
+      'He has been on panels on capital markets and SMEs for various professional bodies, chambers and business associations.'] },
+  { id: 'sachin-shridhar', name: 'Sachin Shridhar', role: 'Advisory Board', quals: 'B.A. Eco (H), MBA, LLB', photo: UP + '2025/08/2-1.jpg',
+    short: 'Former IPS officer, entrepreneur and investor in Indian markets since 1983.',
+    bio: ['An alumnus of St Stephen’s College (Economics Honours), FMS (MBA) and Delhi University (LLB), Sachin Shridhar served as an IPS officer for 15 years in senior positions in Kolkata and Delhi.',
+      'He took voluntary retirement to start one of the earliest cyber security companies in India and to devote time to entrepreneurship and financial markets. He has set up, invested in and mentored companies in hospitality, real estate tech, electric mobility and option writing.',
+      'He has been studying and investing in the markets since 1983. Finding mismatches between price and value, and option writing, are his special interests, and he has applied both in proprietary trades.',
+      'He writes regularly on policy, governance and finance. His articles have appeared in English and Hindi in Indian Express, Financial Chronicle, Outlook Magazine, Dainik Jagran and Chanakya Mantra.'] },
+  { id: 'vineet-sharma', name: 'Vineet Sharma', role: 'Advisory Board', quals: 'B.Tech, IIM Bangalore, LLB', photo: UP + '2025/08/vnt.png',
+    short: 'Capital markets, corporate finance and strategic planning across global organisations.',
+    bio: ['Vineet Sharma holds a Marine Engineering degree from Tolani Maritime Institute (BITS Pilani), a Postgraduate Diploma in Management from the Indian Institute of Management Bangalore with a focus on finance, and a Bachelor’s degree in Law.',
+      'He has built deep experience across capital markets, corporate finance and strategic planning, having worked with global organisations such as Procter & Gamble, Mitsui OSK Lines and Solstad Shipping, with assignments in the United States and the Middle East.',
+      'He is instrumental in structuring equity and debt transactions, managing relationships with investors, and aligning financial operations with long term business goals.'] },
+  { id: 'rajesh-kumar', name: 'Rajesh Kumar', role: 'Advisory Board', quals: 'B.Com (H), CFA (Domestic)', photo: UP + '2025/08/Rajesh-Kumar.png',
+    short: 'Over 9 years in capital markets, valuation and financial modelling.',
+    bio: ['Rajesh Kumar has over 9 years of experience in capital markets, investment banking, business valuation and financial modelling. With a good understanding of financial numbers and investment products, he has been instrumental in creating business models and valuations.',
+      'He has worked as a research analyst in PMS. Before joining AcePro he worked with Kotak Securities, Kredent Capital and Majortrend Capital in various capacities.'] },
+];
+
+export const documents = [
+  { name: 'Disclosure Document', text: 'Services, fees, risks and terms of the portfolio manager.', date: 'August 2025', url: UP + '2025/08/3-Disclosure-Document.pdf' },
+  { name: 'Investor Charter', text: 'Your rights as an investor, and what to expect from us.', date: 'December 2022', url: UP + '2022/12/Investor-Charter.pdf' },
+  { name: 'Investor Complaints Data', text: 'Complaints received and resolved, updated every month.', date: 'December 2026', url: UP + '2026/12/Investor-Complaints-Data.pdf' },
+  { name: 'Monthly Market Review', text: 'Our review of the month in the markets.', date: 'December 2025', url: UP + '2026/01/Monthly-Market-Review-Dec-2025.pdf' },
+  { name: 'Fund of Funds Presentation', text: 'The Fund of Funds approach and its six strategies.', date: 'July 2026', url: UP + '2026/07/AcePro_FOF_Strategy.pdf' },
+];
+
+export const faqs = [
+  { group: 'About PMS', id: 'about-pms', items: [
+    ['What is PMS?', ['Portfolio Management Services (PMS) offer customised investment solutions to help clients achieve their financial goals. The portfolio manager analyses your investment objectives and guides you on expected return and risk. You choose a strategy that fits your return and risk appetite.', 'A PMS portfolio can be a mix of equities, fixed income, commodities, real estate and other structured products. A portfolio manager is a regulated service provider, registered with and governed by the Securities and Exchange Board of India (SEBI).', 'PMS gives you access to an institutional process of money management and direct ownership of the individual securities in your portfolio.']],
+    ['Who can offer PMS?', ['PMS can be offered only by entities with a specific SEBI registration for portfolio management services.']],
+    ['Who is PMS for?', ['Individuals or institutions with a high net worth who want to invest in asset classes such as equity, fixed income and structured products, want personalised investment solutions and long term wealth creation, and appreciate a high level of service.']],
+    ['Who can sign up for PMS?', ['An individual, a Hindu Undivided Family (HUF), a body corporate, or a non-resident Indian (subject to certain conditions).']],
+  ] },
+  { group: 'Investing with AcePro', id: 'investing', items: [
+    ['What is the minimum investment?', ['₹50 lakh. As per SEBI guidelines, this is the minimum portfolio size for a client. You can bring fresh funds, or an existing portfolio with a market value of ₹50 lakh or more.']],
+    ['Where will my funds be invested?', ['In equity shares of companies listed on recognised stock exchanges in India, and in debt securities.']],
+    ['Do you trade intraday or in derivatives?', ['No. We do not use client funds for intraday trading or for trading in futures and options.']],
+    ['Will the investments be in my name?', ['Yes. A demat account is opened in your name and all investments are made in your name only. Any income from the investments is credited to your bank account, and the shares are held in your demat account. As per the PMS agreement, the power of attorney for operating the demat account is with the portfolio manager.']],
+    ['Will I have any control over my portfolio?', ['With discretionary services, you can mention specific needs, such as sector restrictions, which the fund manager will keep in mind. The sole authority for investment decisions stays with the portfolio manager.', 'With non-discretionary services, you choose whether or not to invest on the basis of the portfolio manager’s recommendations.']],
+    ['How long should I stay invested?', ['There is no specific lock-in period across PMS; it depends on the scheme. Considering the benefits of long term investing, we advise a horizon of at least 5 years.']],
+    ['How do I know the value of my portfolio?', ['You get a username and password to log in and see your portfolio statements. As per SEBI instructions, a portfolio manager must also give clients a performance report every 3 months.']],
+    ['How do I sign up?', ['Email support@acepro.in or call 022 2652 8671 / 72 and our representative will get in touch with you.']],
+  ] },
+  { group: 'Fees, safety and risk', id: 'fees-risk', items: [
+    ['How are fees charged?', ['Fees are as per the agreement between you and the portfolio manager. They are payable annually, quarterly or monthly, depending on the growth and the value of the portfolio at the year end.']],
+    ['What kind of return can I expect?', ['As per SEBI guidelines, a portfolio manager cannot guarantee any specific return. With calculated risk, and keeping downside protection in mind, we endeavour to outperform the returns of the stock market indices.']],
+    ['How safe are my securities?', ['We are registered as a Portfolio Manager with SEBI (certificate of registration INP000004854) and are governed through its regulations and regular reporting. Orbis Financial Corporation Limited is the custodian and also a Depository Participant of National Securities Depository Limited (NSDL). Stock ownership always rests with you.']],
+    ['What are the risks?', ['Investments are subject to market risks, and there is no assurance or guarantee that the objective of the service will be achieved. The value of investments may rise or fall to an unpredictable extent. Past performance does not indicate future performance.', 'All investments involve some risk, including possible loss of the principal amount, which varies with the security selected. For example, investments in small and mid-sized companies tend to involve more risk than investments in larger companies.']],
+  ] },
+  { group: 'NRI investors', id: 'nri', items: [
+    ['Can an NRI or PIO invest in shares in India?', ['Yes. An NRI can purchase shares of an Indian company on a stock exchange in India under the Portfolio Investment Scheme, on a repatriation and / or non-repatriation basis. A Person of Indian Origin (PIO) is considered an NRI, and the same benefits and conditions apply.']],
+    ['How can an NRI invest in shares in India?', ['As per Reserve Bank of India (RBI) guidelines, an NRI needs to approach the designated branch of an authorised dealer (bank) to route share purchases and sales under the Portfolio Investment Scheme (PIS). The NRI has to open a bank account and demat account with the authorised dealer, and a trading account with a registered stock broker.']],
+    ['How can NRIs pay for shares?', ['On a repatriation basis, by inward remittance of foreign exchange through normal banking channels, or out of funds held in an NRE account maintained in India. On a non-repatriation basis, NRIs can also use funds in their NRO account.']],
+    ['How are sale proceeds credited?', ['Sale proceeds and dividends are credited, net of taxes, to the NRE account if the investment was made on a repatriation basis, and to the NRO account if it was made on a non-repatriation basis.']],
+  ] },
+];
+
+export const nav = [
+  { label: 'Strategies', items: [['portfolio-management-services', 'Portfolio Management Services', 'Six equity strategies'], ['fund-of-funds', 'Fund of Funds', 'Three equity and three debt strategies'], ['alternative-investment-fund', 'Alternative Investment Fund', 'Emerging Star Fund, Category I']] },
+  { label: 'About', items: [['about-us-2', 'About AcePro', 'Who we are and how we work'], ['founder', 'Founder', 'Deepak Sharma'], ['advisory-board', 'Advisory board', 'The people guiding AcePro'], ['awards-accolades', 'Awards', 'PMS Ratings FY 21-22']] },
+  { label: 'Investors', items: [['investors-corner', 'Investor’s corner', 'Disclosures, charter and reviews'], ['faqs', 'FAQs', 'Investing, fees, risk and NRIs'], ['grievance-redressal', 'Grievance redressal', 'How to raise a complaint'], ['privacy-policy-2', 'Privacy policy', 'How we handle your information']] },
+];
