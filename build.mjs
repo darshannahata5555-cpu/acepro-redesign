@@ -1,6 +1,6 @@
 // Run: node build.mjs             ->  writes the finished site to dist/
 //      PREVIEW=1 node build.mjs   ->  writes a copy to preview/ that asks search engines not to list it
-import { mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, rmSync, cpSync } from 'node:fs';
 import { pages } from './src/pages.mjs';
 import { layout } from './src/layout.mjs';
 import { site } from './src/data.mjs';
@@ -10,6 +10,8 @@ const out = new URL(preview ? './preview/' : './dist/', import.meta.url);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(new URL('assets/', out), { recursive: true });
 for (const f of ['styles.css', 'main.js', 'favicon.svg']) copyFileSync(new URL(`./src/${f}`, import.meta.url), new URL(`assets/${f}`, out));
+
+cpSync(new URL('./src/art/', import.meta.url), new URL('assets/art/', out), { recursive: true, filter: f => !/\/_|art\.json$/.test(f) });
 
 for (const p of pages) {
   const root = p.slug ? '../' : './';

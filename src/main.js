@@ -34,11 +34,10 @@
   new IntersectionObserver(([e]) => $('.top').classList.toggle('stuck', !e.isIntersecting)).observe(edge);
 
   // Blocks fade up once as they first appear
-  $$('.sh,.terms>div,.cmp tbody tr,.svc tbody tr,.docs li,.steps li,.faq details,.strat-b,.notice,.prose,.contact>*,.qrs figure,.facts,.cta-in>*,.person>div,.toc').forEach(e => {
+  $$('.sh,.h-w,.creds>div,.find,.terms>div,.cmp tbody tr,.svc tbody tr,.docs li,.steps li,.faq details,.strat-b,.notice,.prose,.contact>*,.qrs figure,.facts,.cta-t>*,.person>div,.toc').forEach(e => {
     if (e.closest('[data-in]')) return; e.classList.add('rv');
     e.style.setProperty('--n', Math.min([...e.parentNode.children].filter(c => c.classList.contains('rv')).indexOf(e), 5));
   });
-  $$('.hz ol').forEach(o => [...o.children].forEach((li, i) => li.style.setProperty('--n', i)));
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px', threshold: .06 });
   requestAnimationFrame(() => requestAnimationFrame(() => $$('.rv,[data-in]').forEach(e => seen.observe(e))));
 
@@ -51,39 +50,31 @@
   });
   const select = (list, i) => list.forEach((x, j) => { x.setAttribute('aria-selected', String(i === j)); x.tabIndex = i === j ? 0 : -1; });
 
-  // Horizon chart: sweeps to four years once, then belongs to the visitor
-  const hz = $('#horizon');
-  if (hz) {
-    const input = $('input', hz), box = $('.hz-b', hz), big = $('.hz-v b', hz), small = $('.hz-v span', hz), rows = $$('.hz-r', hz), MAX = +input.max;
-    let shown = null, raf = 0;
-    const words = v => v === .5 ? '6 months' : v === 1 ? '1 year' : `${v} years`;
-    const line = v => box.style.setProperty('--p', v / MAX);
-    const state = v => {
-      if (v === shown) return; shown = v; let n = 0;
-      rows.forEach(r => { const lo = +r.dataset.lo, hi = r.dataset.hi, on = hi ? v >= lo && v <= +hi : v > lo; r.classList.toggle('on', on); n += on; });
-      big.textContent = words(v); small.textContent = `${n} of ${rows.length} strategies`; input.setAttribute('aria-valuetext', `${words(v)}, ${n} of ${rows.length} strategies`);
-    };
-    const snap = v => Math.min(5, Math.max(.5, Math.round(v * 2) / 2));
-    input.addEventListener('input', () => { cancelAnimationFrame(raf); const v = snap(+input.value); if (+input.value !== v) input.value = v; line(v); state(v); });
-    const end = +input.value;
+  // The district: buildings rise once their pictures are ready, then traffic loops slowly. It rests when off screen or paused.
+  const live = $('.scene.live');
+  if (live) {
+    const go = () => live.classList.add('ready');
+    Promise.race([Promise.all($$('.ly', live).map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3500))]).then(go);
     if (!calm) {
-      const live = $('.hz-v', hz); live.removeAttribute('aria-live'); input.step = 'any';
-      const put = v => { input.value = v; line(v); state(snap(v)); }; put(.5);
-      let t0 = 0; const run = now => { t0 ||= now + 500; const k = Math.min(1, Math.max(0, (now - t0) / 1500)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; put(.5 + (end - .5) * e); if (k < 1) raf = requestAnimationFrame(run); else done(); };
-      const done = () => { cancelAnimationFrame(raf); input.step = '0.5'; live.setAttribute('aria-live', 'polite'); };
-      ['pointerdown', 'keydown', 'focus'].forEach(n => input.addEventListener(n, done, { once: true }));
-      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); raf = requestAnimationFrame(run); } }).observe(box);
+      const hold = $('.hold'); let held = false, seen = true; hold.hidden = false;
+      const set = () => live.classList.toggle('still', held || !seen);
+      hold.addEventListener('click', () => { held = !held; hold.setAttribute('aria-pressed', String(held)); set(); });
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; set(); }).observe(live);
     }
   }
 
-  // Strategy explorer
-  const x = $('.x');
-  if (x) {
-    const tabs = $$('[role=tab]', x), panels = $$('.xp', x), drop = $('select', x), mark = $('.xl-i', x);
-    const place = () => { const b = tabs.find(t => t.getAttribute('aria-selected') === 'true'); mark.style.setProperty('--y', b.offsetTop + 'px'); mark.style.height = b.offsetHeight + 'px'; };
-    const pick = i => { select(tabs, i); panels.forEach((p, j) => p.classList.toggle('on', i === j)); drop.selectedIndex = i; place(); };
-    arrows(tabs, pick); drop.addEventListener('change', () => pick(drop.selectedIndex));
-    pick(0); document.fonts?.ready.then(place); addEventListener('resize', place);
+  // Strategy finder: pick a horizon, and strategies that do not fit step back
+  const street = $('.street');
+  if (street) {
+    const tiles = $$('.tl', street), btns = $$('.chips button'), cnt = $('.cnt');
+    tiles.forEach((t, i) => t.style.setProperty('--n', i % 6));
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); street.classList.add('in'); setTimeout(() => street.classList.add('set'), 1300); } }, { threshold: .12 }).observe(street);
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); const any = b.dataset.v === '', v = +b.dataset.v; let n = 0;
+      tiles.forEach(t => { const lo = +t.dataset.lo, hi = t.dataset.hi, ok = any || (hi ? v >= lo && v <= +hi : v > lo); t.classList.toggle('off', !ok); n += ok; });
+      cnt.textContent = any ? `All ${tiles.length} strategies` : `${n} of ${tiles.length} ${n === 1 ? 'fits' : 'fit'}`;
+      $$('ul', street).forEach(u => { const f = $('.tl:not(.off)', u); if (f && u.scrollWidth > u.clientWidth) u.scrollTo({ left: f.parentNode.offsetLeft - u.firstElementChild.offsetLeft, behavior: calm ? 'auto' : 'smooth' }); });
+    }));
   }
 
   // Who decides: the path moves between AcePro's lane and yours
