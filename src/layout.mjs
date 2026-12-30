@@ -1,6 +1,4 @@
-import { site, img, nav, offices, strategies } from './data.mjs';
-import { group, floors } from './iso.mjs';
-const sceneData = JSON.stringify(strategies.map(s => ({ id: s.id, g: group(s), ...floors(s) })));
+import { site, img, nav, offices } from './data.mjs';
 export const esc = s => String(s).replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const arrow = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg>';
 export const ext = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 11.500l7-7M5.500 4.500h6v6"/></svg>';
@@ -8,7 +6,7 @@ const caret = '<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d
 
 const header = (root, slug) => `
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="bar">
+<header class="top"><div class="wrap bar">
   <a class="logo" href="${root}"><img src="${img.logo}" width="720" height="234" alt="AcePro, a Sarthi Group Enterprise"></a>
   <nav id="nav" aria-label="Main">
     ${nav.map((g, i) => `<div class="grp"><button type="button" class="${g.items.some(x => x[0] === slug) ? 'on' : ''}" aria-expanded="false" aria-controls="m${i}">${g.label}${caret}</button><ul id="m${i}">${g.items.map(([s, t, d]) => `<li><a href="${root}${s}/"${s === slug ? ' aria-current="page"' : ''}><b>${t}</b><span>${d}</span></a></li>`).join('')}</ul></div>`).join('')}
@@ -57,7 +55,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 </head>
 <body>${header(root, slug)}
 <main id="main">${body}</main>${footer(root)}
-${body.includes("data-scene=") ? `<script type="application/json" id="scenedata">${sceneData}</script><script src="${root}assets/scene.js" defer></script>` : ""}<script src="${root}assets/main.js" defer></script>
+<script src="${root}assets/main.js" defer></script>
 </body>
 </html>
 `;

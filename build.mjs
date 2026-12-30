@@ -9,7 +9,7 @@ const preview = !!process.env.PREVIEW;
 const out = new URL(preview ? './preview/' : './dist/', import.meta.url);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(new URL('assets/', out), { recursive: true });
-for (const f of ['styles.css', 'main.js', 'scene.js', 'favicon.svg']) copyFileSync(new URL(`./src/${f}`, import.meta.url), new URL(`assets/${f}`, out));
+for (const f of ['styles.css', 'main.js', 'favicon.svg']) copyFileSync(new URL(`./src/${f}`, import.meta.url), new URL(`assets/${f}`, out));
 
 for (const p of pages) {
   const root = p.slug ? '../' : './';

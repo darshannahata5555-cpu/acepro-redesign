@@ -1,22 +1,19 @@
-# AcePro website redesign
+# AcePro website redesign, version 2
 
-Static site, 13 pages. Same page addresses as the current acepro.in.
+Static site, 13 pages, no dependencies. Same page addresses as the current acepro.in.
 
 - **Look at it:** open `dist/index.html`.
 - **Change text, strategies, people, documents, FAQs:** edit `src/data.mjs`, then run `node build.mjs`.
 - **Homepage:** `src/home.mjs`. **Other pages:** `src/pages.mjs`. **Header and footer:** `src/layout.mjs`. **Styles:** `src/styles.css`.
-- **Flat illustrations:** `src/iso.mjs`. **Menus, reveals, tabs, form:** `src/main.js`.
-- **3D model:** `src/scene.src.js`. After editing it, run `node build-scene.mjs`, then `node build.mjs`.
+- **Horizon chart:** `src/horizon.mjs`. **Illustrations:** `src/iso.mjs`. **Menus, slider, tabs, form:** `src/main.js`.
 - **Publish:** upload the contents of `dist/`.
-- **Preview copy:** `PREVIEW=1 node build.mjs` writes `preview/`, which asks search engines not to list it. The `gh-pages` branch holds this copy.
+- **Preview copy:** `PREVIEW=1 node build.mjs` writes `preview/`, which asks search engines not to list it.
 
-## How the 3D model works
+## Motion
 
-One floor is one year of investment horizon, taken from `src/data.mjs`. Solid floors are the shortest horizon, glass floors run up to the longest, and an open frame means no upper limit. It shows no returns or performance.
+Animations are short and play once. Nothing follows the scroll: there are no scroll handlers, pinned sections or parallax. Visitors who ask for reduced motion see everything in place.
 
-The finished model is saved as `src/scene.js`. Run `npm install` once before `build-scene.mjs`; nothing else needs it.
-
-Visitors who ask for reduced motion get still views, and browsers without 3D get a flat AcePro chevron.
+The horizon chart is drawn from the stated horizons in `src/data.mjs`. It shows no returns or performance.
 
 ## Before going live
 
